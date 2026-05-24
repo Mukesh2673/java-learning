@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Convenience script to start the Spring Boot app (like `npm start`)
+set -euo pipefail
+
+ROOT_DIR=$(cd "$(dirname "$0")" && pwd)
+cd "$ROOT_DIR"
+
+if [ -x "./mvnw" ]; then
+  exec ./mvnw spring-boot:run
+else
+  echo "./mvnw not found or not executable. Falling back to 'mvn spring-boot:run'"
+  exec mvn spring-boot:run
+fi

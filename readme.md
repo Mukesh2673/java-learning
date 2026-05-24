@@ -38,3 +38,12 @@ sudo apt install maven -y
 
 run project
 ./mvnw spring-boot:run
+  # make this command short
+    nano ~/.bashrc
+    Add:
+    alias sboot='./mvnw spring-boot:run'
+    Reload:
+    source ~/.bashrc
+
+
+    sboot
